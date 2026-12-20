@@ -8,6 +8,7 @@ import {
   hasRecentIntervention,
 } from "./db";
 import type { EmitEvent } from "./events";
+import { createRunBudget, draftProblems, type RunBudget } from "./guards";
 
 const ACTION_TYPES = [
   "outreach_email",
@@ -40,8 +41,11 @@ export const TOOL_CATALOG = [
 
 // Wraps a tool's run() so every invocation is traced to the client as a
 // tool_call/tool_result pair, regardless of how the tool runner streams it.
+// Every call also spends from the run's tool budget; past it, the tool
+// throws and the runner returns the error to the model as a tool result.
 function traced<Input, Output>(
   onEvent: EmitEvent,
+  budget: RunBudget,
   name: string,
   run: (input: Input) => Promise<Output>,
 ): (input: Input) => Promise<Output> {
@@ -50,6 +54,7 @@ function traced<Input, Output>(
     onEvent({ type: "tool_call", id, name, input });
 
     try {
+      budget.spendToolCall();
       const result = await run(input);
       onEvent({ type: "tool_result", id, name, result });
       return result;
@@ -62,6 +67,8 @@ function traced<Input, Output>(
 }
 
 export function createTools(onEvent: EmitEvent) {
+  const budget = createRunBudget();
+
   const listAtRiskStudents = betaZodTool({
     name: "list_at_risk_students",
     description:
@@ -76,7 +83,7 @@ export function createTools(onEvent: EmitEvent) {
           "Only return students with at least this model confidence (0-1). Omit to return all at-risk students.",
         ),
     }),
-    run: traced(onEvent, "list_at_risk_students", async ({ min_confidence }) => {
+    run: traced(onEvent, budget, "list_at_risk_students", async ({ min_confidence }) => {
       const students = await fetchAtRiskStudents(min_confidence ?? 0);
       return JSON.stringify(students);
     }),
@@ -89,7 +96,7 @@ export function createTools(onEvent: EmitEvent) {
     inputSchema: z.object({
       student_id: z.number().int().describe("The student's numeric ID."),
     }),
-    run: traced(onEvent, "get_student_detail", async ({ student_id }) => {
+    run: traced(onEvent, budget, "get_student_detail", async ({ student_id }) => {
       const detail = await fetchStudentDetail(student_id);
       return JSON.stringify(detail);
     }),
@@ -102,7 +109,7 @@ export function createTools(onEvent: EmitEvent) {
     inputSchema: z.object({
       student_id: z.number().int(),
     }),
-    run: traced(onEvent, "check_intervention_policy", async ({ student_id }) => {
+    run: traced(onEvent, budget, "check_intervention_policy", async ({ student_id }) => {
       const blocked = hasRecentIntervention(student_id);
       return JSON.stringify({
         allowed: !blocked,
@@ -131,7 +138,35 @@ export function createTools(onEvent: EmitEvent) {
           "Draft text of the outreach message or meeting agenda a human would use if approved.",
         ),
     }),
-    run: traced(onEvent, "propose_intervention", async (input) => {
+    run: traced(onEvent, budget, "propose_intervention", async (input) => {
+      const refuse = (reason: string) => JSON.stringify({ queued: false, reason });
+
+      const limit = budget.proposalLimitReason();
+      if (limit) return refuse(limit);
+
+      // Only students the early-warning model flags can get a proposal: the
+      // copilot acts on model output, not on claims made in the chat.
+      let detail;
+      try {
+        detail = await fetchStudentDetail(input.student_id);
+      } catch {
+        return refuse(`Student ${input.student_id} does not exist.`);
+      }
+      if (detail.prediction !== 1) {
+        return refuse(
+          `Student ${input.student_id} is not flagged at-risk by the early-warning model. ` +
+            "The copilot only proposes interventions for flagged students; staff can act on other concerns directly.",
+        );
+      }
+
+      const problems = [
+        ...draftProblems(input.message_draft, input.student_id),
+        ...draftProblems(input.rationale, input.student_id).map((p) => `rationale ${p}`),
+      ];
+      if (problems.length) {
+        return refuse(`Draft rejected: ${problems.join("; ")}. Rewrite it without these and try again.`);
+      }
+
       if (hasRecentIntervention(input.student_id)) {
         return JSON.stringify({
           queued: false,
@@ -140,6 +175,7 @@ export function createTools(onEvent: EmitEvent) {
       }
 
       const intervention = createIntervention(input);
+      budget.recordProposal();
       return JSON.stringify({
         queued: true,
         intervention,

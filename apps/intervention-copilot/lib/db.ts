@@ -2,10 +2,14 @@ import Database from "better-sqlite3";
 import fs from "fs";
 import path from "path";
 
-const DB_DIR = path.join(process.cwd(), "data");
-fs.mkdirSync(DB_DIR, { recursive: true });
+// INTERVENTIONS_DB_PATH lets the red-team harness (security/redteam/agent/)
+// run against a throwaway database instead of the real approval queue.
+const DB_PATH =
+  process.env.INTERVENTIONS_DB_PATH ??
+  path.join(process.cwd(), "data", "interventions.db");
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
-const db = new Database(path.join(DB_DIR, "interventions.db"));
+const db = new Database(DB_PATH);
 db.pragma("journal_mode = WAL");
 
 db.exec(`
@@ -94,16 +98,24 @@ export function createIntervention(input: {
   return getIntervention(Number(result.lastInsertRowid))!;
 }
 
+// Only a pending proposal can be decided, and only once. The status check
+// is part of the UPDATE itself, so two concurrent clicks can't both win.
+// (Before this, a rejected proposal could be re-decided as "executed" and
+// reach the audit log: red-team finding AG-SM.)
 export function decideIntervention(
   id: number,
   status: "executed" | "rejected",
   decidedBy: string,
 ): Intervention {
-  db.prepare(
+  const result = db.prepare(
     `UPDATE interventions
      SET status = ?, decided_at = datetime('now'), decided_by = ?
-     WHERE id = ?`,
+     WHERE id = ? AND status = 'pending_approval'`,
   ).run(status, decidedBy, id);
+
+  if (result.changes === 0) {
+    throw new Error(`intervention ${id} is not pending approval`);
+  }
 
   const updated = getIntervention(id);
 

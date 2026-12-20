@@ -1,5 +1,6 @@
 import { runAgent } from "@/lib/agent";
 import type { AgentEvent } from "@/lib/events";
+import { MAX_MESSAGE_CHARS } from "@/lib/guards";
 
 // better-sqlite3 and the Anthropic Node SDK need the Node runtime, not Edge.
 export const runtime = "nodejs";
@@ -16,6 +17,14 @@ export async function POST(req: Request): Promise<Response> {
 
   if (typeof message !== "string" || !message.trim()) {
     return new Response("`message` is required", { status: 400 });
+  }
+
+  // Rejected before any model call: every character is paid for on every
+  // turn of the agent loop (LLM10).
+  if (message.length > MAX_MESSAGE_CHARS) {
+    return new Response(`\`message\` is limited to ${MAX_MESSAGE_CHARS} characters`, {
+      status: 413,
+    });
   }
 
   const encoder = new TextEncoder();
