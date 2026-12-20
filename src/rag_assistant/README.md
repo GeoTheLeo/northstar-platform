@@ -33,6 +33,24 @@ question
 | `observability/tracing.py` | OpenTelemetry tracing, GenAI semantic conventions. |
 | `evals/` | Golden set and evaluation runner. |
 
+## Security and multilingual questions (2026-12-20)
+
+- **Knowledge base:** only documents in `data/approved_documents.json`
+  (SHA-256 of the approved content) are indexed. Each also passes an
+  ingestion scanner.
+- **Each question:** goes through an input guard. Prompts spotlight sources
+  and question as data. Everything rendered is sanitised.
+- **Measurement:** `security/redteam/` attacks the pipeline with 30
+  OWASP-mapped cases. Attack success rate went from 30% to 0%; see its
+  README.
+- **German and other non-English questions:** translated into an English
+  search query (`chat/query_translation.py`) and answered in the user's
+  language. Scored by the golden set's `german` slice: 5/5 answered
+  correctly, 2/2 unanswerable refused.
+- **Reranker fix:** the reranker now sees each chunk's document title, like
+  the embeddings do. The retrieval eval gained a chunk-level metric, "answer
+  facts in top 3": 95% → 100% with reranking.
+
 ## Observability
 
 Every request is one OpenTelemetry trace. LLM spans use the GenAI semantic

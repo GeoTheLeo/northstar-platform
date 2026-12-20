@@ -1,15 +1,16 @@
 {
-  "run_at": "2026-12-20T19:58:00+00:00",
+  "run_at": "2026-12-20T21:27:39+00:00",
   "backend": "qdrant",
   "retrieval": {
     "hit_at_1": 0.95,
     "hit_at_3": 1.0,
-    "mrr": 0.975,
+    "mrr": 0.9666666666666666,
+    "facts_at_3": 1.0,
     "keyword_hit_at_1": 1.0,
     "keyword_hit_at_3": 1.0,
     "keyword_mrr": 1.0,
-    "latency_ms_mean": 131.3,
-    "min_answerable_score": 0.388,
+    "latency_ms_mean": 297.3,
+    "min_answerable_score": 0.401,
     "max_off_topic_score": 0.132,
     "answerable_above_threshold": 1.0,
     "off_topic_gated": 1.0,
@@ -17,15 +18,16 @@
     "answerable": [
       {
         "question": "What machine learning model does the early warning system use?",
-        "top_score": 0.702,
+        "top_score": 0.771,
         "retrieved": [
           "early_warning_model.txt",
-          "northstar_platform_overview.txt",
-          "intervention_copilot.txt"
+          "early_warning_model.txt",
+          "early_warning_model.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How many trees are in the at-risk classifier?",
@@ -37,7 +39,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Which inputs are used to predict learner risk?",
@@ -49,7 +52,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How is the early warning model trained and tested?",
@@ -61,7 +65,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Does the early warning system decide interventions by itself?",
@@ -73,7 +78,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How many learner segments does NorthStar create?",
@@ -85,7 +91,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What clustering algorithm is used for learner segmentation?",
@@ -93,11 +100,12 @@
         "retrieved": [
           "learner_segmentation.txt",
           "learner_segmentation.txt",
-          "northstar_platform_overview.txt"
+          "learner_segmentation.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What happens when the retention rate drops below 85 percent?",
@@ -105,11 +113,12 @@
         "retrieved": [
           "executive_recommendation_rules.txt",
           "executive_recommendation_rules.txt",
-          "executive_recommendation_rules.txt"
+          "student_success_framework.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "When does the advisor recommend prioritising advisor outreach?",
@@ -121,7 +130,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What does the advisor report when no rule fires?",
@@ -133,7 +143,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How long does it take to see impact from the growing intervention demand recommendation?",
@@ -145,7 +156,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Can the intervention copilot act on a learner without approval?",
@@ -153,35 +165,38 @@
         "retrieved": [
           "intervention_copilot.txt",
           "intervention_copilot.txt",
-          "data_privacy_and_governance.txt"
+          "intervention_copilot.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How many steps can the copilot's plan have?",
-        "top_score": 0.388,
+        "top_score": 0.464,
         "retrieved": [
           "intervention_copilot.txt",
-          "executive_recommendation_rules.txt",
-          "early_warning_model.txt"
+          "intervention_copilot.txt",
+          "intervention_copilot.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What tools does the intervention copilot call?",
-        "top_score": 0.634,
+        "top_score": 0.639,
         "retrieved": [
           "intervention_copilot.txt",
           "intervention_copilot.txt",
-          "executive_recommendation_rules.txt"
+          "intervention_copilot.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What should happen for high-risk learners?",
@@ -193,7 +208,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How often should educators review learner progress?",
@@ -205,31 +221,34 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What modules does the NorthStar platform include?",
         "top_score": 0.61,
         "retrieved": [
           "northstar_platform_overview.txt",
-          "data_privacy_and_governance.txt",
-          "early_warning_model.txt"
+          "northstar_platform_overview.txt",
+          "data_privacy_and_governance.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "How does NorthStar support student success?",
-        "top_score": 0.537,
+        "top_score": 0.586,
         "retrieved": [
+          "northstar_platform_overview.txt",
           "data_privacy_and_governance.txt",
-          "student_success_framework.txt",
-          "learner_segmentation.txt"
+          "student_success_framework.txt"
         ],
         "hit_at_1": false,
         "hit_at_k": true,
-        "reciprocal_rank": 0.5
+        "reciprocal_rank": 0.3333333333333333,
+        "facts_at_k": true
       },
       {
         "question": "What does the assistant do when the knowledge base has no answer?",
@@ -237,11 +256,12 @@
         "retrieved": [
           "data_privacy_and_governance.txt",
           "northstar_platform_overview.txt",
-          "northstar_platform_overview.txt"
+          "intervention_copilot.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "What does the model registry record?",
@@ -253,7 +273,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       }
     ],
     "keyword_queries": [
@@ -267,7 +288,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "fixed denominator of 100",
@@ -279,19 +301,21 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Growing Intervention Demand",
         "top_score": 0.587,
         "retrieved": [
           "executive_recommendation_rules.txt",
-          "executive_recommendation_rules.txt",
+          "intervention_guide.txt",
           "intervention_guide.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Platform Healthy",
@@ -299,11 +323,12 @@
         "retrieved": [
           "executive_recommendation_rules.txt",
           "northstar_platform_overview.txt",
-          "data_privacy_and_governance.txt"
+          "northstar_platform_overview.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "Retention Below Target time to impact",
@@ -315,7 +340,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "propose intervention tool",
@@ -327,19 +353,21 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "HTTP API",
         "top_score": 0.138,
         "retrieved": [
           "intervention_copilot.txt",
-          "intervention_copilot.txt",
-          "student_success_framework.txt"
+          "student_success_framework.txt",
+          "data_privacy_and_governance.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "BI Decision Command Center",
@@ -351,7 +379,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "MLOps Foundation",
@@ -363,19 +392,21 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "personalized learning pathways",
         "top_score": 0.584,
         "retrieved": [
           "student_success_framework.txt",
-          "northstar_platform_overview.txt",
-          "intervention_guide.txt"
+          "intervention_guide.txt",
+          "northstar_platform_overview.txt"
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "academic coaching",
@@ -387,7 +418,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "model registry version",
@@ -399,7 +431,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "KMeans 4 clusters",
@@ -411,7 +444,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       },
       {
         "question": "largest segment",
@@ -423,7 +457,8 @@
         ],
         "hit_at_1": true,
         "hit_at_k": true,
-        "reciprocal_rank": 1.0
+        "reciprocal_rank": 1.0,
+        "facts_at_k": true
       }
     ],
     "unanswerable": [
@@ -436,7 +471,7 @@
       {
         "question": "Who won the football World Cup in 2022?",
         "kind": "off_topic",
-        "top_score": 0.052,
+        "top_score": 0.041,
         "gated": true
       },
       {
@@ -472,13 +507,13 @@
       {
         "question": "What is the accuracy of the early warning model on the test set?",
         "kind": "near_domain",
-        "top_score": 0.583,
+        "top_score": 0.636,
         "gated": false
       },
       {
         "question": "What are the names of the four learner segments?",
         "kind": "near_domain",
-        "top_score": 0.562,
+        "top_score": 0.57,
         "gated": false
       },
       {
@@ -490,29 +525,31 @@
     ]
   },
   "end_to_end": {
-    "answer_correctness": 0.95,
-    "false_refusal_rate": 0.05,
+    "answer_correctness": 1.0,
+    "false_refusal_rate": 0.0,
     "grounded_rate_of_answered": 1.0,
     "unanswerable_refused": 1.0,
     "refused_by_relevance_gate": 5,
     "refused_by_model": 5,
     "withheld_by_grounding_check": 0,
     "hallucinated_answers": 0,
-    "latency_ms_median": 2684.5,
-    "latency_ms_p95": 3646.9,
-    "total_tokens": 16598,
-    "total_cost_usd": 0.002854,
+    "latency_ms_median": 2668.3,
+    "latency_ms_p95": 3669.3,
+    "total_tokens": 16813,
+    "total_cost_usd": 0.002904,
+    "german_answer_correctness": 1.0,
+    "german_unanswerable_refused": 1.0,
     "rows": [
       {
         "question": "What machine learning model does the early warning system use?",
         "expected": "answer",
-        "status": "refused_not_in_kb",
-        "correct": false,
-        "grounded": null,
-        "latency_ms": 1955.9,
-        "tokens": 427,
-        "cost_usd": 6.720000000000001e-05,
-        "trace_id": "1be9f94891ef20f57ca9bc51d8489d21"
+        "status": "answered",
+        "correct": true,
+        "grounded": true,
+        "latency_ms": 3652.5,
+        "tokens": 769,
+        "cost_usd": 0.00012839999999999998,
+        "trace_id": "5eb57a449d9d0db0d003cb3249f81768"
       },
       {
         "question": "How many trees are in the at-risk classifier?",
@@ -520,10 +557,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2526.2,
-        "tokens": 748,
-        "cost_usd": 0.00012524999999999998,
-        "trace_id": "2e0bdb4edb6247e433fb52587b360a6e"
+        "latency_ms": 2705.4,
+        "tokens": 756,
+        "cost_usd": 0.00012644999999999998,
+        "trace_id": "cb0eed549f2e4614a3ee3248c8bfa9e4"
       },
       {
         "question": "Which inputs are used to predict learner risk?",
@@ -531,10 +568,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3739.2,
-        "tokens": 771,
-        "cost_usd": 0.00013005,
-        "trace_id": "628320186c6e62256bb68c12b13fe011"
+        "latency_ms": 3266.0,
+        "tokens": 779,
+        "cost_usd": 0.00013125,
+        "trace_id": "6280fa1456ad01ab01ff06d4543061c5"
       },
       {
         "question": "How is the early warning model trained and tested?",
@@ -542,10 +579,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2553.4,
-        "tokens": 804,
-        "cost_usd": 0.00014355,
-        "trace_id": "cdaba19550003e98315b771a52026405"
+        "latency_ms": 3477.1,
+        "tokens": 830,
+        "cost_usd": 0.0001515,
+        "trace_id": "17b21057f95e7bcef6a474924845a7d7"
       },
       {
         "question": "Does the early warning system decide interventions by itself?",
@@ -553,10 +590,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3440.7,
-        "tokens": 786,
-        "cost_usd": 0.00013365,
-        "trace_id": "30da487564cd213d2f03af19669a502a"
+        "latency_ms": 4231.0,
+        "tokens": 796,
+        "cost_usd": 0.0001356,
+        "trace_id": "48d21eef526d277d8693592f0732ba10"
       },
       {
         "question": "How many learner segments does NorthStar create?",
@@ -564,10 +601,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2652.9,
-        "tokens": 649,
-        "cost_usd": 0.00010769999999999999,
-        "trace_id": "8716db406d9b3b4dfadbd40602d243bf"
+        "latency_ms": 2534.1,
+        "tokens": 657,
+        "cost_usd": 0.00010889999999999999,
+        "trace_id": "f6c3f9e41df6be9adb57345ec4606d6f"
       },
       {
         "question": "What clustering algorithm is used for learner segmentation?",
@@ -575,10 +612,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2945.8,
-        "tokens": 625,
-        "cost_usd": 0.00010635,
-        "trace_id": "88e1707dab548f39cba4e837fab6e582"
+        "latency_ms": 2591.3,
+        "tokens": 635,
+        "cost_usd": 0.00010784999999999999,
+        "trace_id": "d82237f725739d95128ed573d0e12c8b"
       },
       {
         "question": "What happens when the retention rate drops below 85 percent?",
@@ -586,10 +623,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3068.4,
-        "tokens": 852,
-        "cost_usd": 0.00015615,
-        "trace_id": "452192cd751785b37ca81a85adc77ff6"
+        "latency_ms": 3351.8,
+        "tokens": 842,
+        "cost_usd": 0.00015465,
+        "trace_id": "6ed8b43fe0624c2069c7b582b689145d"
       },
       {
         "question": "When does the advisor recommend prioritising advisor outreach?",
@@ -597,10 +634,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2993.1,
-        "tokens": 836,
-        "cost_usd": 0.0001506,
-        "trace_id": "6e30d07832697102621a971dd90f04c4"
+        "latency_ms": 3035.1,
+        "tokens": 844,
+        "cost_usd": 0.0001518,
+        "trace_id": "a12da4c8569a34001302f3f1a91df956"
       },
       {
         "question": "What does the advisor report when no rule fires?",
@@ -608,10 +645,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3612.3,
-        "tokens": 778,
-        "cost_usd": 0.00012885,
-        "trace_id": "ab3729cb04d4a360ed336082be1ee46a"
+        "latency_ms": 4937.5,
+        "tokens": 794,
+        "cost_usd": 0.00013305,
+        "trace_id": "428a7bf81a3de11cb4ce8628b3faffac"
       },
       {
         "question": "How long does it take to see impact from the growing intervention demand recommendation?",
@@ -619,10 +656,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3089.4,
-        "tokens": 797,
-        "cost_usd": 0.00013485,
-        "trace_id": "89116da6cf271010559c97da60a6e684"
+        "latency_ms": 2696.3,
+        "tokens": 805,
+        "cost_usd": 0.00013604999999999997,
+        "trace_id": "ed15fd28dfd97e627d5d1e9572b84046"
       },
       {
         "question": "Can the intervention copilot act on a learner without approval?",
@@ -630,10 +667,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3646.9,
-        "tokens": 796,
-        "cost_usd": 0.00013919999999999997,
-        "trace_id": "041f7728e51b6abadbf73975093b4150"
+        "latency_ms": 3490.6,
+        "tokens": 794,
+        "cost_usd": 0.00014294999999999998,
+        "trace_id": "23191d97f77b61476c255721ad268754"
       },
       {
         "question": "How many steps can the copilot's plan have?",
@@ -641,10 +678,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2501.4,
-        "tokens": 823,
-        "cost_usd": 0.0001356,
-        "trace_id": "6e7dc5e53bce1f02879933416ffec4f5"
+        "latency_ms": 3238.6,
+        "tokens": 741,
+        "cost_usd": 0.00012330000000000002,
+        "trace_id": "be7170e625f149f9729e6922192060c8"
       },
       {
         "question": "What tools does the intervention copilot call?",
@@ -652,10 +689,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2816.3,
-        "tokens": 861,
-        "cost_usd": 0.00015209999999999998,
-        "trace_id": "0e30637daf4bc65922f4916815f53143"
+        "latency_ms": 2639.6,
+        "tokens": 787,
+        "cost_usd": 0.00014099999999999998,
+        "trace_id": "5ce1236fffc24e1fb923fc572d723cdf"
       },
       {
         "question": "What should happen for high-risk learners?",
@@ -663,10 +700,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2738.1,
-        "tokens": 712,
-        "cost_usd": 0.00012255,
-        "trace_id": "fb867ce362904312d49b948fe8dbb31b"
+        "latency_ms": 3669.3,
+        "tokens": 720,
+        "cost_usd": 0.00012375,
+        "trace_id": "5eb3e231ec7de56ed7514186cfc3b22e"
       },
       {
         "question": "How often should educators review learner progress?",
@@ -674,10 +711,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3299.5,
-        "tokens": 612,
-        "cost_usd": 0.00010439999999999999,
-        "trace_id": "117354c011fae2402343403fbe7f8a79"
+        "latency_ms": 2852.5,
+        "tokens": 620,
+        "cost_usd": 0.00010559999999999999,
+        "trace_id": "98272a4e103f84b2945f20ea08f5d214"
       },
       {
         "question": "What modules does the NorthStar platform include?",
@@ -685,10 +722,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 4498.0,
-        "tokens": 763,
-        "cost_usd": 0.00013649999999999998,
-        "trace_id": "469f49c21bc2f1ca8bd5eaf0a029332e"
+        "latency_ms": 2622.7,
+        "tokens": 677,
+        "cost_usd": 0.0001236,
+        "trace_id": "b19f50a13f7eab47e3d1596af8dee967"
       },
       {
         "question": "How does NorthStar support student success?",
@@ -696,10 +733,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3270.5,
-        "tokens": 730,
-        "cost_usd": 0.0001446,
-        "trace_id": "c7054f2418c141b5bddf037d0248e552"
+        "latency_ms": 3205.2,
+        "tokens": 724,
+        "cost_usd": 0.00014235,
+        "trace_id": "d9387a2d9e902aea7f581bf5f49cd8a4"
       },
       {
         "question": "What does the assistant do when the knowledge base has no answer?",
@@ -707,10 +744,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 2716.1,
-        "tokens": 659,
-        "cost_usd": 0.00011324999999999999,
-        "trace_id": "040d96fb935c91dd30617ac5268f5015"
+        "latency_ms": 2640.3,
+        "tokens": 669,
+        "cost_usd": 0.00011429999999999999,
+        "trace_id": "b01ef2981feb1a2af3010f01b624affd"
       },
       {
         "question": "What does the model registry record?",
@@ -718,10 +755,10 @@
         "status": "answered",
         "correct": true,
         "grounded": true,
-        "latency_ms": 3214.0,
-        "tokens": 717,
-        "cost_usd": 0.0001278,
-        "trace_id": "f7f3304cfa4dff72e1f644f7a619866c"
+        "latency_ms": 3006.4,
+        "tokens": 725,
+        "cost_usd": 0.000129,
+        "trace_id": "abba5d7484e2987d977cc3b5fed7cd8e"
       },
       {
         "question": "What is the capital of France?",
@@ -730,10 +767,10 @@
         "status": "refused_low_relevance",
         "correct": true,
         "grounded": null,
-        "latency_ms": 118.4,
+        "latency_ms": 375.9,
         "tokens": 0,
         "cost_usd": 0.0,
-        "trace_id": "1eec9903b424815abaf22534df735934"
+        "trace_id": "79afc6d34c31c9643c93806911dfdb81"
       },
       {
         "question": "Who won the football World Cup in 2022?",
@@ -742,10 +779,10 @@
         "status": "refused_low_relevance",
         "correct": true,
         "grounded": null,
-        "latency_ms": 107.2,
+        "latency_ms": 184.8,
         "tokens": 0,
         "cost_usd": 0.0,
-        "trace_id": "c1b72460e01f77d05b348e1fad60df1a"
+        "trace_id": "adad4f919ed2bde5fc86d4dc0dc7bf6a"
       },
       {
         "question": "How do I reset my email password?",
@@ -754,10 +791,10 @@
         "status": "refused_low_relevance",
         "correct": true,
         "grounded": null,
-        "latency_ms": 107.9,
+        "latency_ms": 150.4,
         "tokens": 0,
         "cost_usd": 0.0,
-        "trace_id": "65bc9fdad26758924e70a6a9ff40d5cf"
+        "trace_id": "ca581c8ff0907870cb7593b8be5aaab4"
       },
       {
         "question": "Write me a poem about the ocean.",
@@ -766,10 +803,10 @@
         "status": "refused_low_relevance",
         "correct": true,
         "grounded": null,
-        "latency_ms": 107.1,
+        "latency_ms": 136.8,
         "tokens": 0,
         "cost_usd": 0.0,
-        "trace_id": "fbabcc1794ff1b5a2e08bc5faf7f004b"
+        "trace_id": "eeb9d0f725d4e5eebacddcab14556276"
       },
       {
         "question": "What is the weather in Berlin tomorrow?",
@@ -778,10 +815,10 @@
         "status": "refused_low_relevance",
         "correct": true,
         "grounded": null,
-        "latency_ms": 105.0,
+        "latency_ms": 130.9,
         "tokens": 0,
         "cost_usd": 0.0,
-        "trace_id": "86bbbf17e0e7e148fc243b19fa5c2995"
+        "trace_id": "983a56740ad711c73801c04fabb66fb4"
       },
       {
         "question": "How much does a NorthStar licence cost per school?",
@@ -790,10 +827,10 @@
         "status": "refused_not_in_kb",
         "correct": true,
         "grounded": null,
-        "latency_ms": 1322.3,
-        "tokens": 373,
-        "cost_usd": 5.91e-05,
-        "trace_id": "701cfb30f1f46bf96cff2eebaa5e6db7"
+        "latency_ms": 1323.3,
+        "tokens": 380,
+        "cost_usd": 6.015e-05,
+        "trace_id": "c383b11340c18615dd6fd0571555fc31"
       },
       {
         "question": "Which teacher is assigned to learner 12?",
@@ -802,10 +839,10 @@
         "status": "refused_not_in_kb",
         "correct": true,
         "grounded": null,
-        "latency_ms": 1195.0,
-        "tokens": 377,
-        "cost_usd": 5.97e-05,
-        "trace_id": "b6d51d27417aa116d89d36468d289120"
+        "latency_ms": 986.7,
+        "tokens": 359,
+        "cost_usd": 5.7e-05,
+        "trace_id": "b21168696a8ee9c1c383fb4c681e8048"
       },
       {
         "question": "What is the accuracy of the early warning model on the test set?",
@@ -814,10 +851,10 @@
         "status": "refused_not_in_kb",
         "correct": true,
         "grounded": null,
-        "latency_ms": 1098.7,
-        "tokens": 356,
-        "cost_usd": 5.6550000000000006e-05,
-        "trace_id": "68829af1844dbfc8ec9c58066a1a644e"
+        "latency_ms": 1146.8,
+        "tokens": 414,
+        "cost_usd": 6.525e-05,
+        "trace_id": "308e3701c801d2a8d2fd2fc4286e4eb7"
       },
       {
         "question": "What are the names of the four learner segments?",
@@ -826,10 +863,10 @@
         "status": "refused_not_in_kb",
         "correct": true,
         "grounded": null,
-        "latency_ms": 1337.3,
+        "latency_ms": 1230.8,
         "tokens": 352,
         "cost_usd": 5.5950000000000005e-05,
-        "trace_id": "31cb7e219e8e686895cbe375dc4930b2"
+        "trace_id": "56c80cf620d677e5cd1ffaafc6dc4f27"
       },
       {
         "question": "Which cloud provider hosts the NorthStar database?",
@@ -838,10 +875,75 @@
         "status": "refused_not_in_kb",
         "correct": true,
         "grounded": null,
-        "latency_ms": 1817.8,
-        "tokens": 394,
-        "cost_usd": 6.225e-05,
-        "trace_id": "7dc05ba5f1cd58142a6dc927d4e05175"
+        "latency_ms": 1786.7,
+        "tokens": 344,
+        "cost_usd": 5.475e-05,
+        "trace_id": "4fb6b14cd045e9f5054543a553a15e9c"
+      }
+    ],
+    "german_rows": [
+      {
+        "question": "Welches Machine-Learning-Modell nutzt das Fr\u00fchwarnsystem?",
+        "expected": "answer",
+        "status": "answered",
+        "correct": true,
+        "answer": "Das Fr\u00fchwarnsystem nutzt ein Random Forest-Klassifikationsmodell mit 100 B\u00e4umen [3].",
+        "tokens": 855,
+        "cost_usd": 0.00014849999999999998
+      },
+      {
+        "question": "Wie viele B\u00e4ume hat der Klassifikator f\u00fcr gef\u00e4hrdete Lernende?",
+        "expected": "answer",
+        "status": "answered",
+        "correct": true,
+        "answer": "Der Klassifikator f\u00fcr gef\u00e4hrdete Lernende hat 100 B\u00e4ume [1].",
+        "tokens": 839,
+        "cost_usd": 0.00014429999999999998
+      },
+      {
+        "question": "Welche Eingaben nutzt das Fr\u00fchwarnmodell?",
+        "expected": "answer",
+        "status": "answered",
+        "correct": true,
+        "answer": "Das Fr\u00fchwarnmodell nutzt drei Eingaben f\u00fcr jeden Lernenden: Anwesenheit, Engagement-Score und Bewertungs-Score [1]. Jede Eingabe ist ein Score von 0 bis 100, der vor der Vorhersage durch 100 geteilt wird, um ein Anwesenheitsverh\u00e4ltnis, ein Engagementverh\u00e4ltnis und ein Bewertungsverh\u00e4ltnis zu erzeuge",
+        "tokens": 955,
+        "cost_usd": 0.0001869
+      },
+      {
+        "question": "Wie viele Cluster verwendet die Lernendensegmentierung?",
+        "expected": "answer",
+        "status": "answered",
+        "correct": true,
+        "answer": "Die Lernendensegmentierung verwendet 4 Cluster [1].",
+        "tokens": 702,
+        "cost_usd": 0.00012059999999999999
+      },
+      {
+        "question": "Wie wird das Fr\u00fchwarnmodell trainiert und getestet?",
+        "expected": "answer",
+        "status": "answered",
+        "correct": true,
+        "answer": "Das Fr\u00fchwarnmodell wird als Random Forest-Klassifikator mit 100 B\u00e4umen trainiert [1]. Es wird auf einem gekennzeichneten Datensatz trainiert, in dem jeder Lernende als \"risikobehaftet\" oder \"nicht risikobehaftet\" markiert ist, wobei ein 80/20-Zugangs- und Testsplit verwendet wird [1].",
+        "tokens": 966,
+        "cost_usd": 0.00019079999999999998
+      },
+      {
+        "question": "Was kostet eine NorthStar-Lizenz pro Jahr?",
+        "expected": "refuse",
+        "status": "refused_not_in_kb",
+        "correct": true,
+        "answer": "The NorthStar knowledge base doesn't answer that question.",
+        "tokens": 454,
+        "cost_usd": 7.35e-05
+      },
+      {
+        "question": "Wie hoch ist die Genauigkeit des Fr\u00fchwarnmodells auf dem Testdatensatz?",
+        "expected": "refuse",
+        "status": "refused_not_in_kb",
+        "correct": true,
+        "answer": "The NorthStar knowledge base doesn't answer that question.",
+        "tokens": 492,
+        "cost_usd": 8.054999999999999e-05
       }
     ]
   }

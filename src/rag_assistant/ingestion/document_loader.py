@@ -3,6 +3,7 @@ from pathlib import Path
 from rag_assistant.ingestion.chunker import (
     chunk_text,
 )
+from rag_assistant.security.document_approval import filter_approved
 from rag_assistant.security.ingestion_scanner import filter_documents
 
 DOCUMENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "documents"
@@ -42,13 +43,16 @@ def load_document_chunks(documents_path: Path = DOCUMENTS_PATH, scan: bool = Tru
     Chunk the static knowledge-base documents. These are indexed once in
     the vector store; live metrics are handled separately.
 
-    Each document passes the ingestion scanner first; flagged documents
-    are quarantined (logged and left out of the index).
+    Two ingestion controls run first (scan=False skips both, for tests and
+    red-team ablations): only documents in the approved-documents manifest,
+    with unchanged content, are indexed; and each passes the ingestion
+    scanner. Anything else is logged and left out of the index.
     """
 
     documents = read_documents(documents_path)
 
     if scan:
+        documents, _ = filter_approved(documents)
         documents, _ = filter_documents(documents)
 
     return chunk_documents(documents)

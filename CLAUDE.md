@@ -47,11 +47,16 @@ Both `early_warning` and `segmentation` follow the identical feature â†’ train â
 
 ### Knowledge Assistant (RAG)
 
-`src/rag_assistant/` backs the dashboard's Knowledge Assistant page (`src/northstar/ui/assistant.py`). Qdrant vector index (embedded at `data/vector_store/`, git-ignored and rebuilt automatically when documents change; `QDRANT_URL` switches to a server) with hybrid retrieval (dense + BM25, fused) and cross-encoder reranking by default, three grounding guardrails (relevance gate, cited generation with refusal token, LLM grounding check), and OpenTelemetry tracing to `logs/traces.jsonl` (plus OTLP when `OTEL_EXPORTER_OTLP_ENDPOINT` is set). Knowledge-base documents live in `src/rag_assistant/data/documents/`; after editing them, re-run `python src/rag_assistant/evals/run_evals.py --e2e` and check the golden-set numbers. See `src/rag_assistant/README.md`.
+`src/rag_assistant/` backs the dashboard's Knowledge Assistant page (`src/northstar/ui/assistant.py`). Qdrant vector index (embedded at `data/vector_store/`, git-ignored and rebuilt automatically when documents change; `QDRANT_URL` switches to a server) with hybrid retrieval (dense + BM25, fused) and cross-encoder reranking by default, three grounding guardrails (relevance gate, cited generation with refusal token, LLM grounding check), and OpenTelemetry tracing to `logs/traces.jsonl` (plus OTLP when `OTEL_EXPORTER_OTLP_ENDPOINT` is set). Knowledge-base documents live in `src/rag_assistant/data/documents/`. Only documents listed with an unchanged SHA-256 in `src/rag_assistant/data/approved_documents.json` get indexed. After adding or editing one:
+1. Approve it: `python -m rag_assistant.security.document_approval --approve <name>` (run with `PYTHONPATH=src`). The test suite fails until you do.
+2. Re-run `python src/rag_assistant/evals/run_evals.py --e2e` and check the golden-set numbers.
+
+Non-English questions are translated into an English search query (`chat/query_translation.py`) and answered in the user's language. A German slice in the golden set scores this. See `src/rag_assistant/README.md`.
 
 Tests: `python -m pytest` from the repo root (`pytest.ini` sets `pythonpath = src`); CI also installs `pytest` and `pytest-mock`.
 
 Security layers live in `src/rag_assistant/security/`:
+- An approved-documents manifest decides which knowledge-base documents get indexed at all.
 - An ingestion scanner quarantines knowledge-base documents that contain injection phrases, links or images, PII, sensitivity labels or keyword stuffing. A new KB document that trips it is left out of the index, with a logged warning.
 - An input guard caps question length and blocks instruction-style questions.
 - An output sanitizer runs inside `format_answer`.

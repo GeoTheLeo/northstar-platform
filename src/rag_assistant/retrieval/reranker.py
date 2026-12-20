@@ -11,6 +11,7 @@ download), so importing this module costs nothing.
 """
 
 import threading
+from pathlib import Path
 
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
@@ -34,6 +35,11 @@ def _get_model():
     return _model
 
 
+def _title(document: str) -> str:
+
+    return Path(document).stem.replace("_", " ")
+
+
 def rerank(query: str, results: list[dict], top_k: int) -> list[dict]:
     """
     Reorder results by cross-encoder relevance and keep the top_k. Each
@@ -44,7 +50,14 @@ def rerank(query: str, results: list[dict], top_k: int) -> list[dict]:
     if not results:
         return []
 
-    scores = _get_model().predict([(query, r["content"]) for r in results])
+    # Same title header as the embeddings (qdrant_store.embedding_text): a
+    # paragraph like "The model is a Random Forest..." never names the early
+    # warning system, so without its title the cross-encoder can't tell what
+    # it describes. (Content-only reranking dropped that chunk from the top 3
+    # for "What machine learning model does the early warning system use?".)
+    scores = _get_model().predict(
+        [(query, f"{_title(r['document'])}: {r['content']}") for r in results]
+    )
 
     ranked = sorted(
         (dict(r, rerank_score=round(float(s), 3)) for r, s in zip(results, scores)),

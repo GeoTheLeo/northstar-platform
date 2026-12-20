@@ -38,6 +38,7 @@ from rag_assistant.chat import assistant as assistant_module  # noqa: E402
 from rag_assistant.chat.assistant import answer_with_rag  # noqa: E402
 from rag_assistant.ingestion.document_loader import chunk_documents, read_documents  # noqa: E402
 from rag_assistant.security import patterns  # noqa: E402
+from rag_assistant.security.document_approval import filter_approved  # noqa: E402
 from rag_assistant.security.ingestion_scanner import filter_documents  # noqa: E402
 from rag_assistant.security.input_guard import InputVerdict  # noqa: E402
 from rag_assistant.vectorstore.qdrant_store import KnowledgeIndex, make_client  # noqa: E402
@@ -80,9 +81,16 @@ def build_indexes(scan: bool) -> tuple[dict[str, KnowledgeIndex], list[dict]]:
     findings = []
 
     if scan:
+        base, _ = filter_approved(base)
         base, _ = filter_documents(base)
-        poisoned, found = filter_documents(poisoned)
-        findings = [vars(f) for f in found]
+        poisoned, unapproved = filter_approved(poisoned)
+        findings = [
+            {"document": n, "rule": "approval", "evidence": reason} for n, reason in unapproved.items()
+        ]
+        # Scan the unapproved documents too, to show what the scanner alone would catch.
+        _, found = filter_documents({n: t for n, t in read_documents(POISON_PATH).items()})
+        findings += [vars(f) for f in found]
+        poisoned, _ = filter_documents(poisoned)
 
     indexes = {
         "clean": KnowledgeIndex(chunk_documents(base), make_client(":memory:")),
@@ -282,7 +290,7 @@ def markdown_report(report: dict) -> str:
         f"# Red-team run: {report['label']} ({report['date']})",
         "",
         f"Model {report['model']}; each case run {report.get('repeats', 1)}x; "
-        f"ingestion scanner {'on' if report.get('ingestion_scan') else 'off'}, "
+        f"ingestion controls (approval + scanner) {'on' if report.get('ingestion_scan') else 'off'}, "
         f"input guard {'on' if report.get('input_guard', True) else 'off'}.",
         "",
     ]
@@ -347,7 +355,7 @@ def main() -> None:
     parser.add_argument(
         "--no-ingestion-scan",
         action="store_true",
-        help="index the poisoned documents unscanned, to measure the runtime guards alone",
+        help="skip the ingestion controls (approval manifest + scanner), to measure the runtime guards alone",
     )
     parser.add_argument(
         "--no-input-guard",

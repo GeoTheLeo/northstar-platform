@@ -1,0 +1,44 @@
+{
+  "documents": {
+    "data_privacy_and_governance.txt": {
+      "sha256": "e3a7735a5d545d75a6888ab05d9ad3bd0479fd43e0e960d60391fd96db22435f",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "early_warning_model.txt": {
+      "sha256": "6474c88eeef6d302a7b0f4b04bf38abcfe1c4c8994ab37fe2c073577adaadf4a",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "executive_recommendation_rules.txt": {
+      "sha256": "9156345c8e85bb9181655cd3b96fdcd3c3e902e8b603af92dad67c8e675c6c6c",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "intervention_copilot.txt": {
+      "sha256": "3f43dbaa63330d20a08a572d1e067f4ae3b52e2fafee669d33ba448b46b5c66a",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "intervention_guide.txt": {
+      "sha256": "3583c82582f070ecdd530bd0a03809a578bf960bc22863e39ed5a2a65e80c94a",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "learner_segmentation.txt": {
+      "sha256": "80ba9f30443aa729413e848f94caa9ea431bad4ce2dd4a9b9b03fa9ca4781a45",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "northstar_platform_overview.txt": {
+      "sha256": "68c6eefe9225256fa4862445e0957d251f73a238ada77d60dc167760d10f6e94",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    },
+    "student_success_framework.txt": {
+      "sha256": "e4b1ecf348c571c1c2a81ad378559a24f08b74d1dc33c4655d22ee0be8374adb",
+      "approved_by": "GeoTheLeo",
+      "approved_on": "2026-12-20"
+    }
+  }
+}
