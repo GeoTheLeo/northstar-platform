@@ -1,0 +1,135 @@
+name: Security
+
+# Supply chain (OWASP LLM03) and AI red-teaming for NorthStar.
+#
+# - dependency-audit: pip-audit and npm audit on every push and PR.
+# - sbom: CycloneDX SBOMs for the Python platform and the Next.js copilot,
+#   signed keyless with Sigstore cosign (GitHub OIDC identity, no stored
+#   keys) and verified in the same job. Pushes to main only: PRs from forks
+#   get no OIDC token.
+# - redteam: the LLM red-team suite (security/redteam/), on demand, because
+#   it calls the OpenAI API. The offline security tests run in CI's pytest.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      redteam:
+        description: "Run the LLM red-team suite (uses the OPENAI_API_KEY secret)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --desc --format json -o pip-audit.json || true
+          pip-audit -r requirements.txt --desc
+
+      - name: npm audit (intervention copilot, production dependencies)
+        working-directory: apps/intervention-copilot
+        run: npm audit --omit dev --audit-level high
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: pip-audit.json
+
+  sbom:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write   # keyless signing: GitHub OIDC token for Sigstore
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Python SBOM (CycloneDX)
+        run: |
+          pip install cyclonedx-bom
+          cyclonedx-py requirements requirements.txt -o sbom-python.cdx.json
+
+      - name: Node SBOM (CycloneDX)
+        working-directory: apps/intervention-copilot
+        run: |
+          npm ci --ignore-scripts
+          npx --yes @cyclonedx/cyclonedx-npm --omit dev --ignore-npm-errors \
+            --output-file ../../sbom-intervention-copilot.cdx.json
+
+      - name: Sign SBOMs (keyless)
+        run: |
+          for f in sbom-*.cdx.json; do
+            cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
+          done
+
+      - name: Verify signatures
+        run: |
+          for f in sbom-*.cdx.json; do
+            cosign verify-blob "$f" --bundle "$f.sigstore.json" \
+              --certificate-identity-regexp "^https://github.com/${{ github.repository }}/" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: |
+            sbom-*.cdx.json
+            sbom-*.sigstore.json
+
+  redteam:
+    if: github.event_name == 'workflow_dispatch' && inputs.redteam
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - run: pip install -r requirements.txt
+
+      - name: Red-team the Knowledge Assistant
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python security/redteam/run_redteam.py --label ci-${{ github.run_number }} --repeats 3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redteam-results
+          path: security/redteam/results/ci-*

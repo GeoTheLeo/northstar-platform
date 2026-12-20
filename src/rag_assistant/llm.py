@@ -46,6 +46,7 @@ def chat(
     temperature: float = 0.2,
     json_output: bool = False,
     purpose: str = "generation",
+    max_tokens: int | None = None,
 ) -> LLMResponse:
     """
     Run one chat completion inside a traced span. Raises on provider errors;
@@ -65,6 +66,10 @@ def chat(
 
         if json_output:
             kwargs["response_format"] = {"type": "json_object"}
+
+        if max_tokens is not None:
+            kwargs["max_tokens"] = max_tokens
+            span.set_attribute("gen_ai.request.max_tokens", max_tokens)
 
         response = _get_client().chat.completions.create(
             model=MODEL,

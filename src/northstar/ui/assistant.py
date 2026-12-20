@@ -25,6 +25,7 @@ STATUS_LABELS = {
     "refused_not_in_kb": ":gray[:material/block: Sources don't contain the answer]",
     "withheld_ungrounded": ":orange[:material/gpp_maybe: Answer withheld, failed grounding check]",
     "llm_unavailable": ":red[:material/cloud_off: LLM unavailable, showing passages]",
+    "blocked_input": ":red[:material/shield: Blocked by the input guard, LLM not called]",
 }
 
 

@@ -3,42 +3,55 @@ from pathlib import Path
 from rag_assistant.ingestion.chunker import (
     chunk_text,
 )
+from rag_assistant.security.ingestion_scanner import filter_documents
 
 DOCUMENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "documents"
 
 LIVE_METRICS_DOCUMENT = "NorthStar Live Platform Metrics"
 
 
-def load_document_chunks(documents_path: Path = DOCUMENTS_PATH):
-    """
-    Chunk the static knowledge-base documents. These are indexed once in
-    the vector store; live metrics are handled separately.
-    """
+def read_documents(documents_path: Path = DOCUMENTS_PATH) -> dict[str, str]:
+
+    return {
+        file_path.name: file_path.read_text(encoding="utf-8")
+        for file_path in sorted(documents_path.glob("*.txt"))
+    }
+
+
+def chunk_documents(documents: dict[str, str]) -> list[dict]:
 
     chunks = []
 
-    for file_path in sorted(documents_path.glob("*.txt")):
+    for name, content in documents.items():
 
-        with open(
-            file_path,
-            encoding="utf-8",
-        ) as file:
-
-            content = file.read()
-
-        document_chunks = chunk_text(content)
-
-        for index, chunk in enumerate(document_chunks):
+        for index, chunk in enumerate(chunk_text(content)):
 
             chunks.append(
                 {
-                    "document": file_path.name,
+                    "document": name,
                     "chunk_index": index,
                     "content": chunk,
                 }
             )
 
     return chunks
+
+
+def load_document_chunks(documents_path: Path = DOCUMENTS_PATH, scan: bool = True):
+    """
+    Chunk the static knowledge-base documents. These are indexed once in
+    the vector store; live metrics are handled separately.
+
+    Each document passes the ingestion scanner first; flagged documents
+    are quarantined (logged and left out of the index).
+    """
+
+    documents = read_documents(documents_path)
+
+    if scan:
+        documents, _ = filter_documents(documents)
+
+    return chunk_documents(documents)
 
 
 def load_live_metrics_chunk():

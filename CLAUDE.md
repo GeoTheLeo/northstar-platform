@@ -51,6 +51,13 @@ Both `early_warning` and `segmentation` follow the identical feature → train �
 
 Tests: `python -m pytest` from the repo root (`pytest.ini` sets `pythonpath = src`); CI also installs `pytest` and `pytest-mock`.
 
+Security layers live in `src/rag_assistant/security/`:
+- An ingestion scanner quarantines knowledge-base documents that contain injection phrases, links or images, PII, sensitivity labels or keyword stuffing. A new KB document that trips it is left out of the index, with a logged warning.
+- An input guard caps question length and blocks instruction-style questions.
+- An output sanitizer runs inside `format_answer`.
+
+The generation prompt is spotlighted (`<context>`/`<question>` tags). `security/redteam/` is the OWASP-mapped attack suite that measures these layers (`python security/redteam/run_redteam.py --repeats 3`, needs `OPENAI_API_KEY`). After changing a prompt or a security layer, re-run it and the `--e2e` eval. `.github/workflows/security.yml` runs pip-audit, npm audit and keyless-signed SBOMs.
+
 ### Embedded unrelated repository
 
 `src/mlops/ai-pronunciation-mlops/` is a **separate, independent git repository** (has its own `.git/`, `README.md`, frontend, FastAPI services, Docker/render.yaml deployment config) for an unrelated "AI pronunciation" MLOps project. It is not imported by, or wired into, any NorthStar code — treat it as reference/vendored material, not part of this platform, unless told otherwise.

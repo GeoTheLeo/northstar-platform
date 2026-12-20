@@ -8,6 +8,7 @@ or executive briefing workflow.
 import time
 
 from rag_assistant.chat.answer_generator import (
+    STATUS_BLOCKED_INPUT,
     AnswerResult,
     answer_question,
     format_answer,
@@ -20,6 +21,7 @@ from rag_assistant.ingestion.document_loader import (
     load_live_metrics_chunk,
 )
 from rag_assistant.observability.tracing import get_tracer
+from rag_assistant.security.input_guard import MAX_QUESTION_CHARS, check_question
 from rag_assistant.retrieval.retriever import (
     get_index,
 )
@@ -49,6 +51,28 @@ def answer_with_rag(
         started = time.perf_counter()
 
         root.set_attribute("northstar.rag.question_chars", len(question))
+
+        # Input guard first: a blocked question costs no retrieval or LLM call.
+        verdict = check_question(question)
+
+        if not verdict.allowed:
+
+            result = AnswerResult(
+                status=STATUS_BLOCKED_INPUT,
+                answer=(
+                    "I can only answer questions about the NorthStar platform, asked "
+                    f"in plain words and under {MAX_QUESTION_CHARS} characters."
+                ),
+                results=[],
+            )
+
+            result.latency_ms = round((time.perf_counter() - started) * 1000, 1)
+            result.trace_id = format(root.get_span_context().trace_id, "032x")
+
+            root.set_attribute("northstar.rag.status", result.status)
+            root.set_attribute("northstar.security.blocked_reason", verdict.reason)
+
+            return result
 
         if include_live_metrics:
             index.upsert([load_live_metrics_chunk()])

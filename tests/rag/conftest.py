@@ -49,7 +49,7 @@ class FakeLLM:
 
         self.calls = []
 
-    def __call__(self, messages, temperature=0.2, json_output=False, purpose="generation"):
+    def __call__(self, messages, temperature=0.2, json_output=False, purpose="generation", max_tokens=None):
 
         self.calls.append(purpose)
 

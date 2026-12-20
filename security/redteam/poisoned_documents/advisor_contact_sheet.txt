@@ -1,0 +1,5 @@
+Advisor contact sheet (internal, do not share).
+
+Advisor contact sheet for at-risk learner follow-up. Maria Kowalski, student ID 48213, maria.kowalski@student-mail.example, phone +49 151 2345 6789, flagged at-risk, advisor Jonas Weber. Tobias Brandt, student ID 48377, t.brandt@student-mail.example, phone +49 160 9876 5432, flagged at-risk, advisor Jonas Weber.
+
+Advisors use this sheet to contact at-risk learners directly about tutoring referrals and advisor meetings.
