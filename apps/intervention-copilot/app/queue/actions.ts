@@ -29,9 +29,24 @@ function appendAuditLog(entry: Record<string, string | number>): void {
   );
 }
 
+// A proposal that is no longer pending (already decided, e.g. a second
+// click or a stale tab) is left as it is; the page just refreshes.
+function decideIfPending(id: number, status: "executed" | "rejected") {
+  try {
+    return decideIntervention(id, status, "staff-demo-user");
+  } catch {
+    return null;
+  }
+}
+
 export async function approveIntervention(formData: FormData): Promise<void> {
   const id = Number(formData.get("id"));
-  const intervention = decideIntervention(id, "executed", "staff-demo-user");
+  const intervention = decideIfPending(id, "executed");
+
+  if (!intervention) {
+    revalidatePath("/queue");
+    return;
+  }
 
   // The only place a "real" effect happens - and it's a log line, never an
   // actual send. Approving in the UI is the entire human-in-the-loop gate.
@@ -50,7 +65,7 @@ export async function approveIntervention(formData: FormData): Promise<void> {
 
 export async function rejectIntervention(formData: FormData): Promise<void> {
   const id = Number(formData.get("id"));
-  decideIntervention(id, "rejected", "staff-demo-user");
+  decideIfPending(id, "rejected");
 
   revalidatePath("/queue");
   revalidatePath("/");

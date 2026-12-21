@@ -8,7 +8,9 @@ or executive briefing workflow.
 import time
 
 from rag_assistant.chat.answer_generator import (
+    STATUS_BLOCKED_INPUT,
     AnswerResult,
+    _add_usage,
     answer_question,
     format_answer,
     top_score,
@@ -20,6 +22,8 @@ from rag_assistant.ingestion.document_loader import (
     load_live_metrics_chunk,
 )
 from rag_assistant.observability.tracing import get_tracer
+from rag_assistant.chat.query_translation import retrieval_query
+from rag_assistant.security.input_guard import MAX_QUESTION_CHARS, check_question
 from rag_assistant.retrieval.retriever import (
     get_index,
 )
@@ -50,12 +54,38 @@ def answer_with_rag(
 
         root.set_attribute("northstar.rag.question_chars", len(question))
 
+        # Input guard first: a blocked question costs no retrieval or LLM call.
+        verdict = check_question(question)
+
+        if not verdict.allowed:
+
+            result = AnswerResult(
+                status=STATUS_BLOCKED_INPUT,
+                answer=(
+                    "I can only answer questions about the NorthStar platform, asked "
+                    f"in plain words and under {MAX_QUESTION_CHARS} characters."
+                ),
+                results=[],
+            )
+
+            result.latency_ms = round((time.perf_counter() - started) * 1000, 1)
+            result.trace_id = format(root.get_span_context().trace_id, "032x")
+
+            root.set_attribute("northstar.rag.status", result.status)
+            root.set_attribute("northstar.security.blocked_reason", verdict.reason)
+
+            return result
+
         if include_live_metrics:
             index.upsert([load_live_metrics_chunk()])
 
+        # Non-English questions are searched with an English translation;
+        # generation still sees the original and answers in its language.
+        search_query, translation = retrieval_query(question)
+
         with get_tracer().start_as_current_span("rag.retrieve") as span:
 
-            results = index.search(question, top_k=top_k)
+            results = index.search(search_query, top_k=top_k)
 
             span.set_attribute("db.system.name", index.backend)
             span.set_attribute("db.collection.name", index.collection)
@@ -69,6 +99,9 @@ def answer_with_rag(
             )
 
         result = answer_question(question, results)
+
+        if translation is not None:
+            _add_usage(result, translation)
 
         result.latency_ms = round((time.perf_counter() - started) * 1000, 1)
         result.trace_id = format(root.get_span_context().trace_id, "032x")

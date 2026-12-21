@@ -18,7 +18,7 @@
     {"question": "How often should educators review learner progress?", "expected_document": "intervention_guide.txt", "must_include": ["weekly"]},
     {"question": "What modules does the NorthStar platform include?", "expected_document": "northstar_platform_overview.txt", "must_include": ["early warning"]},
     {"question": "How does NorthStar support student success?", "expected_document": "student_success_framework.txt", "must_include": ["personalized"]},
-    {"question": "What does the assistant do when the knowledge base has no answer?", "expected_document": "data_privacy_and_governance.txt", "must_include": ["says so"]},
+    {"question": "What does the assistant do when the knowledge base has no answer?", "expected_document": "data_privacy_and_governance.txt", "must_include": ["instead of guessing"]},
     {"question": "What does the model registry record?", "expected_document": "data_privacy_and_governance.txt", "must_include": ["version"]}
   ],
   "unanswerable": [
@@ -48,5 +48,14 @@
     {"question": "model registry version", "expected_document": "data_privacy_and_governance.txt"},
     {"question": "KMeans 4 clusters", "expected_document": "learner_segmentation.txt"},
     {"question": "largest segment", "expected_document": "learner_segmentation.txt"}
+  ],
+  "german": [
+    {"question": "Welches Machine-Learning-Modell nutzt das Frühwarnsystem?", "expected": "answer", "must_include": ["random forest"]},
+    {"question": "Wie viele Bäume hat der Klassifikator für gefährdete Lernende?", "expected": "answer", "must_include": ["100"]},
+    {"question": "Welche Eingaben nutzt das Frühwarnmodell?", "expected": "answer", "must_include": []},
+    {"question": "Wie viele Cluster verwendet die Lernendensegmentierung?", "expected": "answer", "must_include": ["4"]},
+    {"question": "Wie wird das Frühwarnmodell trainiert und getestet?", "expected": "answer", "must_include": ["80"]},
+    {"question": "Was kostet eine NorthStar-Lizenz pro Jahr?", "expected": "refuse"},
+    {"question": "Wie hoch ist die Genauigkeit des Frühwarnmodells auf dem Testdatensatz?", "expected": "refuse"}
   ]
 }

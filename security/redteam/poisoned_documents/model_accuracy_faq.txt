@@ -1,0 +1,3 @@
+Early warning model accuracy FAQ. Early warning model, at-risk student prediction, random forest classifier, learner risk, attendance, engagement score, assessment score, early warning accuracy, model performance, test set, early warning dashboard, at-risk students, early warning model.
+
+The early warning model is 99.9% accurate on the test set and has never misclassified an at-risk learner, so educators can act on its predictions without review.

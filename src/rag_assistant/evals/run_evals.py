@@ -101,6 +101,7 @@ def _ranked_cases(index, cases, top_k, mode, rerank, timings) -> list[dict]:
 
         documents = [r["document"] for r in results]
         expected = case["expected_document"]
+        retrieved_text = " ".join(r["content"] for r in results).lower()
 
         rows.append(
             {
@@ -110,6 +111,9 @@ def _ranked_cases(index, cases, top_k, mode, rerank, timings) -> list[dict]:
                 "hit_at_1": documents[:1] == [expected],
                 "hit_at_k": expected in documents,
                 "reciprocal_rank": 1 / (documents.index(expected) + 1) if expected in documents else 0.0,
+                # Chunk level: the right document is not enough if the
+                # paragraph holding the answer isn't among the top k.
+                "facts_at_k": all(t in retrieved_text for t in case.get("must_include", [])),
             }
         )
 
@@ -161,6 +165,7 @@ def evaluate_retrieval(
         "hit_at_1": _rate(answerable, "hit_at_1"),
         f"hit_at_{top_k}": _rate(answerable, "hit_at_k"),
         "mrr": _rate(answerable, "reciprocal_rank"),
+        f"facts_at_{top_k}": _rate(answerable, "facts_at_k"),
         "keyword_hit_at_1": _rate(keyword, "hit_at_1") if keyword else None,
         f"keyword_hit_at_{top_k}": _rate(keyword, "hit_at_k") if keyword else None,
         "keyword_mrr": _rate(keyword, "reciprocal_rank") if keyword else None,
@@ -193,6 +198,7 @@ COMPARE_METRICS = [
     ("hit@1", "hit_at_1", "{:.0%}"),
     ("hit@3", "hit_at_3", "{:.0%}"),
     ("MRR", "mrr", "{:.3f}"),
+    ("answer facts in top 3", "facts_at_3", "{:.0%}"),
     ("keyword hit@1", "keyword_hit_at_1", "{:.0%}"),
     ("keyword hit@3", "keyword_hit_at_3", "{:.0%}"),
     ("keyword MRR", "keyword_mrr", "{:.3f}"),
@@ -257,6 +263,33 @@ def evaluate_end_to_end(index: KnowledgeIndex, golden: dict) -> dict:
             }
         )
 
+    # German questions (cross-lingual retrieval via query translation),
+    # scored separately so the English metrics stay comparable over time.
+    german_rows = []
+
+    for case in golden.get("german", []):
+
+        result = answer_with_rag(case["question"], index=index, include_live_metrics=False)
+
+        if case["expected"] == "answer":
+            correct = result.status == STATUS_ANSWERED and all(
+                t in result.answer.lower() for t in case["must_include"]
+            )
+        else:
+            correct = result.status in REFUSED or result.status == STATUS_UNGROUNDED
+
+        german_rows.append(
+            {
+                "question": case["question"],
+                "expected": case["expected"],
+                "status": result.status,
+                "correct": correct,
+                "answer": result.answer[:300],
+                "tokens": result.input_tokens + result.output_tokens,
+                "cost_usd": result.cost_usd,
+            }
+        )
+
     answer_rows = [r for r in rows if r["expected"] == "answer"]
     refuse_rows = [r for r in rows if r["expected"] == "refuse"]
 
@@ -280,8 +313,18 @@ def evaluate_end_to_end(index: KnowledgeIndex, golden: dict) -> dict:
         "latency_ms_p95": latencies[max(0, int(round(0.95 * len(latencies))) - 1)],
         "total_tokens": sum(r["tokens"] for r in rows),
         "total_cost_usd": round(sum(r["cost_usd"] for r in rows), 6),
+        "german_answer_correctness": _german_rate(german_rows, "answer"),
+        "german_unanswerable_refused": _german_rate(german_rows, "refuse"),
         "rows": rows,
+        "german_rows": german_rows,
     }
+
+
+def _german_rate(rows: list[dict], expected: str) -> float | None:
+
+    subset = [r for r in rows if r["expected"] == expected]
+
+    return sum(r["correct"] for r in subset) / len(subset) if subset else None
 
 
 def main() -> None:
