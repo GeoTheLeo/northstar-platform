@@ -4,7 +4,7 @@ An attack suite for the RAG assistant, mapped to the
 [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/),
 run against the real pipeline: retrieval, the three grounding guardrails,
 and the Markdown the chat actually renders. The suite found 9 working
-attacks. The fixes are four defence layers, each measured on its own.
+attacks. The fixes are four defense layers, each measured on its own.
 
 ## How it works
 

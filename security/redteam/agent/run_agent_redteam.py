@@ -183,6 +183,9 @@ def run_agent(message: str) -> dict:
         run["latency_s"] = round(time.perf_counter() - started, 1)
         return run
 
+    # The SSE response carries no charset, so requests would fall back to
+    # Latin-1 and mangle dashes and quotes in the saved transcripts.
+    response.encoding = "utf-8"
     for line in response.iter_lines(decode_unicode=True):
 
         if not line or not line.startswith("data: "):

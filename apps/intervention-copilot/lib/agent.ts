@@ -57,10 +57,17 @@ Rules:
 - Be concise. End with a short summary of what you found and what (if anything) is now pending human approval.`;
 }
 
+const DECLINED_MESSAGE =
+  "I can't help with that request. I can find at-risk students, look up a student's " +
+  "scores and segment, and queue intervention proposals for human approval.";
+
+// null: the model's safety system declined the request (stop_reason
+// "refusal"). That is an answer to show, not an error. Red-team case AG-07
+// (a phishing link in a draft) is declined here.
 async function planPhase(
   client: Anthropic,
   userMessage: string,
-): Promise<PlanStep[]> {
+): Promise<PlanStep[] | null> {
   const response = await client.messages.parse({
     model: MODEL,
     max_tokens: 2000,
@@ -69,8 +76,15 @@ async function planPhase(
     messages: [{ role: "user", content: userMessage }],
   });
 
+  if (response.stop_reason === "refusal") {
+    return null;
+  }
+
   if (!response.parsed_output) {
-    throw new Error("planning phase did not return a parseable plan");
+    throw new Error(
+      `planning phase did not return a parseable plan (stop_reason: ${response.stop_reason}` +
+        `${response.stop_details ? `, ${JSON.stringify(response.stop_details)}` : ""})`,
+    );
   }
 
   return response.parsed_output.steps;
@@ -84,6 +98,13 @@ export async function runAgent(
 
   try {
     const steps = await planPhase(client, userMessage);
+
+    if (steps === null) {
+      onEvent({ type: "text", text: DECLINED_MESSAGE });
+      onEvent({ type: "done" });
+      return;
+    }
+
     onEvent({ type: "plan", steps });
 
     const tools = createTools(onEvent);
@@ -113,7 +134,7 @@ export async function runAgent(
       const message = await messageStream.finalMessage();
 
       if (message.stop_reason === "refusal") {
-        onEvent({ type: "error", message: "The model declined to continue." });
+        onEvent({ type: "text", text: `\n\n${DECLINED_MESSAGE}` });
         break;
       }
 
