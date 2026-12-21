@@ -50,6 +50,9 @@ jobs:
           cache-dependency-path: apps/intervention-copilot/package-lock.json
 
       - run: npm ci
+      # Generates the route types (LayoutProps, PageProps) that tsc needs;
+      # a fresh checkout has no .next/ folder yet.
+      - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test
